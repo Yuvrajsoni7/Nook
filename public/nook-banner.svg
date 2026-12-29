@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 340" role="img" aria-labelledby="title desc">
+  <title id="title">NOOK</title>
+  <desc id="desc">A warm sunset landscape seen through an arched window, beside the NOOK wordmark.</desc>
+  <defs>
+    <linearGradient id="back" x2="1" y2="1">
+      <stop stop-color="#181b35"/><stop offset=".56" stop-color="#302744"/><stop offset="1" stop-color="#244451"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#d98f9f" stop-opacity=".5"/><stop offset="1" stop-color="#d98f9f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#514471"/><stop offset=".55" stop-color="#bc829e"/><stop offset="1" stop-color="#f4b38e"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="1" y2="1">
+      <stop stop-color="#ffe2aa"/><stop offset=".38" stop-color="#e7a68c"/><stop offset=".7" stop-color="#947293"/><stop offset="1" stop-color="#f1b28d"/>
+    </linearGradient>
+    <clipPath id="window"><path d="M707 284V133a104 104 0 0 1 208 0v151Z"/></clipPath>
+    <g id="pine"><path d="m0 0-7 15 4-1-10 16 8-2-11 17 13-3v8h6v-8l13 3L5 28l8 2L3 14l4 1Z"/></g>
+  </defs>
+  <rect width="1080" height="340" rx="22" fill="url(#back)"/>
+  <ellipse cx="816" cy="160" rx="280" ry="180" fill="url(#haze)"/>
+  <ellipse cx="813" cy="302" rx="180" ry="22" fill="#11182d" opacity=".5"/>
+  <path d="M695 289V133a116 116 0 0 1 232 0v156Z" fill="#352941" stroke="#60455e" stroke-width="6"/>
+  <g clip-path="url(#window)">
+    <path d="M700 20h220v270H700z" fill="url(#sky)"/>
+    <circle cx="861" cy="100" r="19" fill="#ffe0a4"/>
+    <g fill="#f6c3b1" opacity=".65"><path d="M715 118q8-9 18-5 8-11 19-4 9 0 15 9Z"/><path d="M835 139q7-7 13-3 8-9 17-3 8 0 13 6Z"/></g>
+    <path d="m700 181 40-44 28 28 33-42 52 57 26-34 43 42v101H700Z" fill="#917494"/>
+    <path d="m780 150 21-27 22 26-20-9-9 8Z" fill="#d7a3ab"/>
+    <path d="M699 194q37-26 75-10t67-4q42-22 81 0v110H699Z" fill="#696382"/>
+    <path d="M699 211q47-23 87-10t76-6q32-12 60 0v95H699Z" fill="#435a70"/>
+    <path d="M699 223q61-13 110-4t113-5v29H699Z" fill="#bd8b9d"/>
+    <path d="M835 225h28m-36 5h40m-30 5h18" stroke="#f7c99f" stroke-width="1.5" opacity=".8"/>
+    <path d="M699 248q41-19 86-7t73-5q36-12 64 0v55H699Z" fill="#344e5c"/>
+    <g fill="#293e4d"><use href="#pine" transform="translate(721 205) scale(.65)"/><use href="#pine" transform="translate(738 212) scale(.5)"/><use href="#pine" transform="translate(886 203) scale(.65)"/><use href="#pine" transform="translate(903 212) scale(.5)"/></g>
+    <path d="M700 268q50-14 99-5t76-5q26-7 47 0v33H700Z" fill="#304849"/>
+    <g fill="#f5b1a6"><circle cx="738" cy="265" r="3"/><circle cx="773" cy="269" r="3"/><circle cx="850" cy="265" r="3"/><circle cx="891" cy="269" r="3"/></g>
+    <g fill="#c5afe8"><circle cx="755" cy="272" r="3"/><circle cx="800" cy="263" r="3"/><circle cx="872" cy="273" r="3"/></g>
+  </g>
+  <path d="M707 284V133a104 104 0 0 1 208 0v151Z" fill="none" stroke="url(#rim)" stroke-width="6"/>
+  <path d="M687 287h248v9H687z" fill="#b47c79"/><path d="M680 296h262v7H680z" fill="#6e5066"/>
+  <text x="70" y="116" fill="#efb59e" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="4">YOUR LIFE SPACE</text>
+  <text x="64" y="204" fill="#fff0df" font-family="Georgia, 'Times New Roman', serif" font-size="94" letter-spacing="5">NOOK</text>
+  <text x="71" y="252" fill="#d7c6d6" font-family="Georgia, 'Times New Roman', serif" font-size="25">A little home for your life.</text>
+</svg>
