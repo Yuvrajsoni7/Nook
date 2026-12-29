@@ -1,0 +1,81 @@
+/* Shared lighting and motion for the workspace. */
+.app-shell {
+  --coral:#ff9a86; --aqua:#67e0bd; --violet:#c1a2ff; --azure:#80c5ff; --gold:#ffd078;
+}
+.app-shell:not(.theme-rose) {
+  background:radial-gradient(ellipse at 92% 0%,#3b2868 0%,transparent 36%),
+    radial-gradient(ellipse at 0% 44%,#124356 0%,transparent 41%),#11192d;
+}
+.app-shell > .ambient-scene::after {
+  content:''; position:absolute; inset:-25%; opacity:.5; pointer-events:none;
+  background:conic-gradient(from 220deg at 60% 40%,transparent 0deg,#4e7cff12 45deg,transparent 90deg,#24cdbb12 145deg,transparent 200deg,#bb77ff18 265deg,transparent 320deg);
+  animation:workspace-aurora 26s ease-in-out infinite alternate;
+}
+.section-view { animation:section-enter .42s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes section-enter { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
+@keyframes workspace-aurora { from { transform:rotate(-7deg) scale(.97); } to { transform:rotate(9deg) scale(1.06); } }
+
+.page-heading[class*="section-heading-"] {
+  --art-color:#80c5ff; --art-light:#b6e8ff; --art-dark:#254b85;
+  position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr) 180px auto;
+  gap:clamp(12px,2vw,28px); align-items:center; padding:20px 24px; min-height:126px;
+  margin:4px 0 22px; border:1px solid color-mix(in srgb,var(--art-color) 48%,var(--line));
+  border-radius:22px; overflow:hidden;
+  background:radial-gradient(ellipse at 78% 45%,color-mix(in srgb,var(--art-color) 26%,transparent),transparent 48%),
+    linear-gradient(120deg,var(--surface),color-mix(in srgb,var(--art-dark) 48%,var(--surface)));
+  box-shadow:var(--shadow),inset 0 1px color-mix(in srgb,var(--art-light) 35%,transparent);
+}
+.page-heading.section-heading-notes { --art-color:#bd91ff; --art-light:#e4c5ff; --art-dark:#6943a0; }
+.page-heading.section-heading-goals { --art-color:#ffae79; --art-light:#ffe2a2; --art-dark:#a34f62; }
+.page-heading.section-heading-routines { --art-color:#56dfb3; --art-light:#b0f6d4; --art-dark:#237866; }
+.page-heading[class*="section-heading-"]::before {
+  content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background-image:radial-gradient(color-mix(in srgb,var(--art-light) 42%,transparent) 1px,transparent 1px);
+  background-size:20px 20px; mask-image:linear-gradient(90deg,transparent,#000);
+}
+.page-heading[class*="section-heading-"] .eyebrow { color:var(--art-color); }
+.theme-rose .page-heading[class*="section-heading-"] .eyebrow { color:var(--accent); }
+.section-art { width:100%; position:relative; color:var(--art-color); }
+.section-art svg { width:100%; display:block; overflow:visible; filter:drop-shadow(0 5px 10px color-mix(in srgb,var(--art-color) 45%,transparent)); }
+.section-art-object { transform-box:fill-box; transform-origin:center; animation:art-float 4s ease-in-out infinite alternate; }
+.section-art-orbits { transform-box:fill-box; transform-origin:center; animation:art-orbit 14s linear infinite; }
+.section-art-sparks { animation:art-spark 2.7s ease-in-out infinite alternate; }
+@keyframes art-float { from { transform:translateY(1px) rotate(-3deg); } to { transform:translateY(-4px) rotate(3deg); } }
+@keyframes art-orbit { to { transform:rotate(360deg); } }
+@keyframes art-spark { from { opacity:.4; } to { opacity:1; } }
+
+.panel { transition:border-color .25s,box-shadow .25s,translate .25s; }
+.collection-card:hover { translate:0 -4px; border-color:var(--blue); box-shadow:0 12px 28px #438fff30; }
+.collection-card .panel-icon, .full-panel .panel-icon { transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+.collection-card:hover .panel-icon, .full-panel:hover .panel-icon { transform:rotate(-8deg) scale(1.1); }
+.day-tile, .secondary-button, .small-icon, .icon-button, .panel-link, .row-more, .routine-history button, .milestone-list button {
+  transition:background .2s,border-color .2s,box-shadow .2s,transform .2s,color .2s;
+}
+.day-tile:hover, .secondary-button:hover, .small-icon:hover, .icon-button:hover { border-color:var(--blue); box-shadow:0 0 15px #70baff38; transform:translateY(-2px); }
+.day-tile.selected { background:linear-gradient(145deg,#ff8b9c38,#a785ff35); border-color:var(--accent); }
+.panel-link:hover, .row-more:hover, .routine-history button:not(:disabled):hover { color:var(--blue); transform:translateY(-2px); }
+.primary-button, .hero-button, .welcome-cta { transition:transform .2s,box-shadow .25s,filter .25s; }
+.primary-button:hover, .hero-button:hover, .welcome-cta:hover { filter:brightness(1.09); }
+.primary-button:active, .hero-button:active, .welcome-cta:active, .day-tile:active { transform:scale(.96); }
+.top-nav-item.selected { box-shadow:0 3px 18px color-mix(in srgb,var(--nav-color) 30%,transparent),inset 0 1px #ffffff28; }
+.top-nav-item:hover .top-nav-icon { filter:drop-shadow(0 0 5px var(--nav-color)); }
+.search-field { padding:9px 12px; border:1px solid var(--line); border-radius:14px; background:var(--surface); transition:border-color .2s,box-shadow .2s; }
+.search-field:focus-within { border-color:var(--blue); box-shadow:0 0 18px #66baff35; }
+.search-field input { border:0; background:transparent; padding:5px; }
+.search-field input:focus { outline:none; }
+.dialog[open] { border-color:#8b9fd2; box-shadow:0 24px 80px #080e25aa,0 0 35px #9c83ff30; }
+.editor-form input[type=checkbox] { accent-color:#9b79f3; }
+.toast { border-color:#69dec3; box-shadow:0 8px 30px #0a193a88,0 0 16px #67e0bd33; }
+@media (max-width:760px) {
+  .page-heading[class*="section-heading-"] { grid-template-columns:minmax(0,1fr) 112px; padding:15px; gap:9px; min-height:0; }
+  .page-heading[class*="section-heading-"] .section-art { grid-column:2; grid-row:1; }
+  .page-heading[class*="section-heading-"] > .primary-button { justify-self:start; grid-column:1 / -1; }
+}
+@media (max-width:400px) {
+  .page-heading[class*="section-heading-"] { grid-template-columns:minmax(0,1fr) 80px; }
+  .page-heading[class*="section-heading-"] p { font-size:13px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .app-shell > .ambient-scene::after, .section-view, .section-art-object, .section-art-orbits, .section-art-sparks { animation:none !important; }
+  .panel, .day-tile, .secondary-button, .small-icon, .icon-button, .primary-button { transition:none !important; }
+}

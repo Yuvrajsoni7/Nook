@@ -1,0 +1,75 @@
+.welcome-experience {
+  min-height: 100svh; position: relative; isolation: isolate; overflow: hidden; color: #fff0e8;
+  background: radial-gradient(ellipse at 76% 52%,#855777 0%,#49365c 32%,transparent 61%),
+    radial-gradient(ellipse at 14% 95%,#49334f 0%,transparent 48%),linear-gradient(135deg,#191b36,#2b2545 60%,#302541);
+  color-scheme: dark; display: flex; flex-direction: column;
+}
+.welcome-experience:before { content: ''; position: absolute; z-index: -1; inset: -25%; background: conic-gradient(from 210deg at 75% 50%,transparent 0deg,#e99f8915 55deg,transparent 105deg,#a48ce41b 155deg,transparent 210deg); animation: aurora-turn 32s ease-in-out infinite alternate; pointer-events: none; }
+.welcome-atmosphere { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.welcome-atmosphere i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #ffe1a7; box-shadow: 0 0 10px #ffd498aa; animation: welcome-glimmer 4s ease-in-out infinite alternate; }
+.welcome-atmosphere i:nth-child(3n) { width: 5px; height: 5px; opacity: .6; }
+.welcome-brand { display: flex; align-items: center; gap: 12px; padding: 27px clamp(22px,5vw,78px); font: 500 28px Georgia,serif; letter-spacing: .08em; }
+.welcome-brand .brand-mark { color: #f4b99c; background: #d89b8120; }
+.welcome-stage { flex: 1; width: min(1390px,100%); margin: 0 auto; padding: 20px clamp(24px,6vw,92px) clamp(45px,8vh,100px); display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(20px,4vw,65px); align-items: center; }
+.welcome-intro { animation: welcome-reveal .65s cubic-bezier(.2,.8,.2,1) both; position: relative; z-index: 1; }
+.welcome-intro .hero-eyebrow { color: #f5bd9f; }
+.welcome-intro h1, .arrival-content h1 { font: 400 clamp(48px,6.7vw,106px)/.99 Georgia,'Times New Roman',serif; letter-spacing: -.055em; margin: 19px 0; text-shadow: 0 4px 30px #20142c55; }
+.welcome-intro h1:focus, .arrival-content h1:focus { outline: none; }
+.welcome-intro h1 em { font-weight: 400; color: #f6b99e; }
+.welcome-intro p { max-width: 470px; color: #d7c6d6; font-size: clamp(16px,1.5vw,21px); line-height: 1.6; }
+.welcome-cta { border: 1px solid #ffddbd88; border-radius: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin-top: 27px; padding: 15px 21px; background: linear-gradient(135deg,#ffceb0,#efa88e); color: #36223a; font-weight: 750; font-size: 15px; box-shadow: 0 6px 28px #ec9c8240, inset 0 1px #fff3dc88; transition: transform .25s,box-shadow .25s; }
+.welcome-cta:hover { transform: translateY(-3px); box-shadow: 0 10px 36px #ec9c8270; }
+.welcome-cta:disabled { opacity: .55; transform: none; }
+.welcome-intro > small { display: block; margin-top: 15px; color: #b9a8c0; font-size: 12px; letter-spacing: .04em; }
+.portal-wrap { width: 100%; max-width: 560px; justify-self: center; position: relative; animation: portal-levitate 6s ease-in-out infinite alternate; }
+.portal-wrap:before, .chapter-art:before { content: ''; position: absolute; inset: 7% 0; background: radial-gradient(ellipse,#f4b58b33,transparent 66%); filter: blur(14px); z-index: -1; }
+.portal-art { display: block; width: 100%; overflow: visible; }
+.portal-stars circle, .portal-sparks path, .chapter-sparks path { animation: welcome-glimmer 3.5s ease-in-out infinite alternate; }
+.portal-cloud { animation: cloud-drift 14s ease-in-out infinite alternate; }
+.portal-flowers { transform-box: fill-box; transform-origin: center bottom; animation: plant-sway 4s ease-in-out infinite alternate; }
+.welcome-form { display: grid; gap: 9px; max-width: 390px; margin-top: 22px; }
+.welcome-form label { color: #e3cdd6; font-size: 13px; font-weight: 650; }
+.welcome-form input { min-width: 0; border: 1px solid #a58aa4; background: #201b35a8; color: #fff1e8; border-radius: 13px; padding: 14px; }
+.welcome-form .welcome-cta { margin-top: 5px; justify-self: start; }
+.welcome-back { background: transparent; border: 0; color: #d8c3d0; display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; font-size: 14px; }
+.welcome-back:hover { color: #ffe0b4; }
+.welcome-actions { display: flex; align-items: center; gap: 22px; }
+.chapter-dots { display: flex; gap: 8px; margin-top: 24px; }
+.chapter-dots span { width: 25px; height: 7px; border-radius: 99px; background: #88748d; }
+.chapter-dots span.current { width: 44px; background: #f6bc9d; box-shadow: 0 0 12px #f1a68366; }
+.chapter-art { position: relative; isolation: isolate; justify-self: center; width: min(100%,490px); aspect-ratio: 1.08; display: grid; place-items: center; border: 1px solid #d8a8bc55; border-radius: 32px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%,#ae779b 0%,#644b77 48%,#352d52 100%); box-shadow: 0 22px 70px #160d2d55,inset 0 1px #ffd5bd44; animation: welcome-reveal .6s ease both; }
+.chapter-art:after { content: ''; position: absolute; inset: 12%; border: 1px solid #f4c5af30; border-radius: 50%; pointer-events: none; animation: chapter-orbit 18s linear infinite; }
+.chapter-art-1 { background: radial-gradient(ellipse at 50% 40%,#8d82b6,#4d4776 55%,#30284c); }
+.chapter-art-2 { background: radial-gradient(ellipse at 50% 40%,#ac8291,#6b4e73 55%,#382b50); }
+.chapter-art-3 { background: radial-gradient(ellipse at 50% 40%,#779b8e,#4c6a71 55%,#2d4255); }
+.chapter-art svg { width: 90%; display: block; }
+.chapter-object { transform-box: fill-box; transform-origin: center; animation: object-float 4.5s ease-in-out infinite alternate; }
+.stage-arrival .welcome-brand { opacity: 0; }
+.stage-arrival .welcome-stage { display: grid; grid-template-columns: 1fr; padding: 0; }
+.arrival-content { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; background: #372947; }
+.arrival-portal { position: absolute; width: min(50vw,480px); animation: enter-portal 1.25s cubic-bezier(.45,0,.7,1) both; }
+.arrival-content h1 { position: relative; font-size: clamp(37px,6vw,90px); color: #fff0d5; animation: arrival-title 1.25s ease both; text-align: center; padding: 20px; }
+@keyframes welcome-reveal { from { opacity: .88; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes welcome-glimmer { from { opacity: .35; } to { opacity: 1; } }
+@keyframes aurora-turn { from { transform: rotate(-5deg); } to { transform: rotate(8deg); } }
+@keyframes portal-levitate { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+@keyframes object-float { from { transform: translateY(-3px) rotate(-1deg); } to { transform: translateY(5px) rotate(1deg); } }
+@keyframes chapter-orbit { to { transform: rotate(360deg); } }
+@keyframes enter-portal { 0% { transform: scale(.85); opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(5); opacity: .15; } }
+@keyframes arrival-title { 0%,25% { opacity: 0; transform: translateY(10px); } 65%,100% { opacity: 1; transform: translateY(0); } }
+.welcome-still *, .welcome-still:before { animation: none !important; transition: none !important; }
+@media (max-width: 760px) {
+  .welcome-brand { padding: 17px 22px; font-size: 23px; }
+  .welcome-brand .brand-mark { width: 36px; height: 36px; }
+  .welcome-brand .brand-mark svg { width: 30px; }
+  .welcome-stage { grid-template-columns: 1fr; gap: 12px; padding: 16px 23px 30px; align-content: center; }
+  .welcome-intro h1 { font-size: clamp(45px,11vw,72px); margin: 12px 0; }
+  .welcome-intro p { font-size: 16px; }
+  .welcome-cta { margin-top: 17px; padding: 12px 16px; }
+  .portal-wrap { max-width: min(65vw,300px); }
+  .chapter-art { width: min(75vw,310px); border-radius: 20px; }
+  .arrival-portal { width: 65vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-experience *, .welcome-experience:before { animation: none !important; transition: none !important; }
+}

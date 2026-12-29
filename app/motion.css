@@ -1,0 +1,76 @@
+/* Atmospheric lighting sits behind the content and follows the pointer on desktop. */
+.app-shell { position: relative; isolation: isolate; }
+.ambient-scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+.ambient-aura, .ambient-cursor { position: absolute; pointer-events: none; }
+.ambient-aura { border-radius: 50%; filter: blur(45px); opacity: .55; }
+.aura-one { width: 55%; height: 65%; left: 48%; top: -32%; background: radial-gradient(ellipse,#a47cc64d,transparent 70%); animation: aura-drift 19s ease-in-out infinite alternate; }
+.aura-two { width: 45%; height: 52%; left: 8%; bottom: -28%; background: radial-gradient(ellipse,#eb9e8940,transparent 72%); animation: aura-drift 24s ease-in-out infinite alternate-reverse; }
+.ambient-cursor { inset: 0; background: radial-gradient(ellipse 420px 330px at var(--scene-mouse-x,75%) var(--scene-mouse-y,30%),#f6be9920,transparent 70%); transition: background-position .35s; }
+.ambient-dust i { position: absolute; left: var(--x); top: var(--y); width: 2px; height: 2px; border-radius: 50%; background: #f7d3a0; opacity: .45; animation: dust-drift calc(8s + mod(var(--i),5)*2s) ease-in-out infinite alternate; animation-delay: calc(var(--i)*-.7s); }
+.app-shell > .ambient-scene { position: fixed; opacity: .48; }
+.theme-rose > .ambient-scene { opacity: .16; }
+.welcome-experience .ambient-scene { z-index: -1; }
+.welcome-experience .ambient-cursor { background: radial-gradient(ellipse 390px 320px at var(--scene-mouse-x,75%) var(--scene-mouse-y,30%),#f6bd9b32,transparent 70%); }
+@keyframes aura-drift { from { transform: translate3d(-8%,0,0) scale(.9); } to { transform: translate3d(12%,14%,0) scale(1.12); } }
+@keyframes dust-drift { 0% { transform: translate3d(0,0,0); opacity: .22; } 55% { opacity: .7; } 100% { transform: translate3d(12px,-20px,0); opacity: .32; } }
+
+/* The portal has three independently moving rings. */
+.portal-wrap { isolation: isolate; }
+.portal-art { position: relative; z-index: 1; filter: drop-shadow(0 0 18px #e7a38830); }
+.welcome-experience:not(.welcome-still) .portal-wrap .portal-art { transform: perspective(900px) rotateY(var(--scene-tilt-x,0deg)) rotateX(var(--scene-tilt-y,0deg)); transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.welcome-experience:not(.welcome-still) .chapter-art svg { transform: perspective(800px) rotateY(var(--scene-tilt-x,0deg)) rotateX(var(--scene-tilt-y,0deg)); transition: transform .7s ease-out; }
+.portal-orbit { position: absolute; inset: 5% -4% 3%; z-index: 0; pointer-events: none; }
+.orbit-track { position: absolute; inset: 8% 4%; border: 1px solid #f6bd9c38; border-radius: 50%; }
+.orbit-track-one { transform: rotate(-25deg) scaleY(.83); animation: orbit-breathe 8s ease-in-out infinite alternate; }
+.orbit-track-two { inset: 3% -1%; border: 1px dashed #c8a8ed31; transform: rotate(32deg) scaleY(.9); animation: orbit-breathe 11s ease-in-out infinite alternate-reverse; }
+.orbit-track-three { inset: 13% 12%; border-color: #f7cdad30; box-shadow: 0 0 30px #d99f9420,inset 0 0 30px #d99f9415; }
+.orbit-satellite { position: absolute; inset: 6%; border-radius: 50%; animation: satellite-spin 16s linear infinite; }
+.orbit-satellite:before { content: ''; position: absolute; top: 12%; left: 13%; width: 7px; height: 7px; border-radius: 50%; background: #ffe0aa; box-shadow: 0 0 15px 4px #f5b17b88; }
+.satellite-two { inset: 11%; animation-duration: 23s; animation-direction: reverse; }
+.satellite-two:before { top: 82%; left: 86%; background: #c9b3fa; box-shadow: 0 0 13px 3px #b39de899; width: 5px; height: 5px; }
+@keyframes satellite-spin { to { transform: rotate(360deg); } }
+@keyframes orbit-breathe { from { opacity: .4; scale: .97; } to { opacity: 1; scale: 1.025; } }
+.welcome-intro h1 em { background: linear-gradient(110deg,#f7b99c 15%,#ffe4bd 45%,#d7a8d1 75%,#f7b99c); background-size: 220% 100%; background-clip: text; -webkit-text-fill-color: transparent; animation: text-shimmer 7s ease-in-out infinite; }
+@keyframes text-shimmer { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.welcome-cta { position: relative; overflow: hidden; }
+.welcome-cta:after { content: ''; position: absolute; inset: -30% auto -30% -45%; width: 35%; background: linear-gradient(90deg,transparent,#fff0d766,transparent); transform: skewX(-18deg); animation: button-shine 5s ease-in-out infinite; pointer-events: none; }
+@keyframes button-shine { 0%,65% { left: -45%; } 90%,100% { left: 120%; } }
+.chapter-art:after { border: 1px dashed #f4c5af55; }
+.chapter-art:before { animation: orbit-breathe 4s ease-in-out infinite alternate; }
+
+/* Workspace surfaces respond to navigation, focus and completion. */
+.sidebar { background: linear-gradient(180deg,#ffffff05,transparent 38%),var(--sidebar); }
+.nav-item { overflow: hidden; }
+.nav-item.active:after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg,transparent 20%,#efb39818 50%,transparent 75%); background-size: 220% 100%; animation: nav-light 6s ease-in-out infinite; pointer-events: none; }
+@keyframes nav-light { 0%,45% { background-position: 120% 0; } 85%,100% { background-position: -100% 0; } }
+.dashboard-grid > .panel { overflow: hidden; }
+.dashboard-grid > .panel:after { content: ''; position: absolute; top: 0; left: 16px; right: 16px; height: 1px; background: linear-gradient(90deg,transparent,#eac3c34d,transparent); pointer-events: none; }
+.dashboard-grid > .panel:hover { translate: 0 -4px; }
+.task-row, .routine-row, .note-preview { transition: background .22s, transform .22s; }
+.task-row:hover, .routine-row:hover, .note-preview:hover { background: #f0c2d00a; }
+.task-check:active, .routine-toggle:active { transform: scale(.8); }
+.is-done .task-check, .routine-toggle.checked { animation: completion-pop .38s cubic-bezier(.2,.8,.2,1); }
+@keyframes completion-pop { 0% { transform: scale(.78); box-shadow: 0 0 0 0 #efb39877; } 55% { transform: scale(1.15); box-shadow: 0 0 0 7px #efb39818; } 100% { transform: scale(1); } }
+.goal-feature { position: relative; overflow: hidden; }
+.goal-feature:after { content: ''; position: absolute; inset: -50% auto -50% -30%; width: 35%; background: linear-gradient(90deg,transparent,#f5d2ef0c,transparent); transform: skewX(-20deg); animation: feature-shine 9s ease-in-out infinite; pointer-events: none; }
+@keyframes feature-shine { 0%,65% { left: -40%; } 90%,100% { left: 120%; } }
+.day-tile.selected { box-shadow: 0 0 16px #efb39822; }
+.week-chart button:hover .chart-column { transform: translateY(-3px); }
+.chart-column { transition: transform .25s,box-shadow .25s; }
+.primary-button:hover, .hero-button:hover { box-shadow: 0 5px 20px #efb39844; }
+.dialog[open] { animation-duration: .3s; }
+
+.welcome-still .ambient-scene, .motion-off .ambient-scene { display: none; }
+.welcome-still .portal-orbit { display: none; }
+.motion-off .nav-item.active:after, .motion-off .goal-feature:after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ambient-scene, .portal-orbit { display: none; }
+  .welcome-experience:not(.welcome-still) .portal-wrap .portal-art, .welcome-experience:not(.welcome-still) .chapter-art svg { transform: none; }
+  .welcome-intro h1 em { background: none; color: #f6b99e; -webkit-text-fill-color: currentColor; }
+  .welcome-cta:after, .nav-item.active:after, .goal-feature:after { display: none; }
+}
+@media (max-width: 760px) {
+  .ambient-cursor { display: none; }
+  .portal-orbit { inset: 4% -5%; }
+  .ambient-dust i:nth-child(n+15) { display: none; }
+}

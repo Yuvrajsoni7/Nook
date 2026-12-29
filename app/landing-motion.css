@@ -1,0 +1,110 @@
+/* The landing scene uses broad washes of light and a moving illustrated portal. */
+.welcome-experience.stage-landing {
+  background:
+    radial-gradient(ellipse at 79% 42%, #744d75 0%, transparent 43%),
+    radial-gradient(ellipse at 91% 95%, #20585f 0%, transparent 45%),
+    radial-gradient(ellipse at 5% 100%, #3f315b 0%, transparent 48%),
+    linear-gradient(135deg, #171a34, #29223f 58%, #26364b);
+}
+.stage-landing::before {
+  inset: -35%;
+  background:
+    radial-gradient(ellipse at 67% 46%, #f3a68a35, transparent 24%),
+    radial-gradient(ellipse at 77% 64%, #65d8cf24, transparent 27%),
+    radial-gradient(ellipse at 38% 36%, #a38bea22, transparent 29%);
+  filter: blur(35px);
+  animation: landing-light 16s ease-in-out infinite alternate;
+}
+.stage-landing .ambient-dust { display: none; }
+.stage-landing .ambient-cursor { opacity: .45; }
+.stage-landing .welcome-brand .brand-mark {
+  animation: brand-breathe 4s ease-in-out infinite;
+}
+.stage-landing .welcome-intro { animation: none; }
+.stage-landing .welcome-intro > * {
+  animation: landing-reveal .85s cubic-bezier(.18,.75,.22,1) both;
+}
+.stage-landing .welcome-intro h1 { animation-delay: .1s; }
+.stage-landing .welcome-intro p { animation-delay: .2s; }
+.stage-landing .welcome-intro .welcome-cta { animation-delay: .3s; }
+.stage-landing .welcome-intro small { animation-delay: .4s; }
+.stage-landing .welcome-intro h1 em {
+  color: #ffc3a3;
+  background: linear-gradient(110deg, #ffb78e 12%, #ffe0ab 35%, #f5a6b6 58%, #ffb78e 80%);
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: landing-type-light 6s ease-in-out infinite;
+}
+.stage-landing .welcome-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(115deg, #ffcda4, #f5a39e 58%, #d69fc9);
+}
+.stage-landing .welcome-cta::before {
+  content: '';
+  position: absolute;
+  inset: -60% -25%;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 38%, #fff4df80 49%, transparent 60%);
+  animation: landing-button-light 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.stage-landing .welcome-cta svg { transition: transform .25s ease; }
+.stage-landing .welcome-cta:hover svg { transform: translateX(5px); }
+.stage-landing .portal-wrap {
+  animation: landing-float 6s ease-in-out infinite;
+}
+.stage-landing .portal-wrap::before {
+  inset: 2% -6%;
+  background: radial-gradient(ellipse, #f5b08a46, #b786df20 40%, transparent 70%);
+  filter: blur(25px);
+  animation: portal-halo 5s ease-in-out infinite alternate;
+}
+.stage-landing .portal-wrap::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 2%;
+  height: 8%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #f6b58e65, #a98ad92b 45%, transparent 72%);
+  filter: blur(9px);
+  animation: portal-floor 6s ease-in-out infinite;
+}
+.stage-landing .portal-orbit { display: none; }
+.portal-sun { transform-box: fill-box; transform-origin: center; animation: sun-breathe 5s ease-in-out infinite alternate; }
+.portal-balloon { animation: balloon-drift 7s ease-in-out infinite alternate; }
+.portal-birds { animation: birds-drift 5s ease-in-out infinite alternate; }
+.water-shimmer { animation: water-light 3s ease-in-out infinite alternate; }
+.portal-rim-glint {
+  stroke-dasharray: 12 88;
+  animation: rim-light 7s linear infinite;
+  opacity: .85;
+}
+.stage-landing .portal-cloud { animation: landing-cloud 12s ease-in-out infinite alternate; }
+.stage-landing .portal-flowers { animation: landing-flowers 4s ease-in-out infinite alternate; }
+.cabin-light { animation: cabin-warmth 4s ease-in-out infinite alternate; }
+@keyframes landing-light { from { transform: translate(-3%, -2%) scale(1); } to { transform: translate(5%, 4%) scale(1.12); } }
+@keyframes landing-reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes landing-type-light { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes landing-button-light { 0%,55% { transform: translateX(-75%); } 85%,100% { transform: translateX(75%); } }
+@keyframes brand-breathe { 0%,100% { box-shadow: 0 0 12px #efa98a20; } 50% { box-shadow: 0 0 23px #efa98a55; } }
+@keyframes landing-float { 0%,100% { transform: translateY(0) rotate(-.35deg); } 50% { transform: translateY(-10px) rotate(.35deg); } }
+@keyframes portal-halo { from { opacity: .65; transform: scale(.95); } to { opacity: 1; transform: scale(1.08); } }
+@keyframes portal-floor { 0%,100% { opacity: .8; transform: scaleX(1); } 50% { opacity: .5; transform: scaleX(.94); } }
+@keyframes sun-breathe { from { opacity: .85; transform: scale(.97); } to { opacity: 1; transform: scale(1.05); } }
+@keyframes balloon-drift { from { transform: translate(-4px, 2px); } to { transform: translate(7px, -7px); } }
+@keyframes birds-drift { from { transform: translate(-4px, 2px); opacity: .65; } to { transform: translate(5px, -3px); opacity: 1; } }
+@keyframes water-light { from { opacity: .28; transform: translateX(-3px); } to { opacity: .85; transform: translateX(4px); } }
+@keyframes rim-light { to { stroke-dashoffset: -100; } }
+@keyframes landing-cloud { from { transform: translateX(-8px); } to { transform: translateX(9px); } }
+@keyframes landing-flowers { from { transform: skewX(-1.5deg); } to { transform: skewX(1.5deg); } }
+@keyframes cabin-warmth { from { opacity: .65; } to { opacity: 1; } }
+.welcome-still .portal-rim-glint { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .welcome-experience .portal-rim-glint { display: none; }
+}

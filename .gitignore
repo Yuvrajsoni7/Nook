@@ -1,0 +1,15 @@
+node_modules/
+.pnpm-store/
+.next/
+.nook-next/
+.nook-next-ui/
+.nook-next-scene/
+.nook-next-studio/
+.nook-next-landing/
+.vercel/
+coverage/
+out/
+*.tsbuildinfo
+.env*
+!.env.example
+next-env.d.ts

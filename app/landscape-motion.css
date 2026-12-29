@@ -1,0 +1,82 @@
+/* The dashboard landscape is a continuously moving illustrated scene. */
+.welcome-hero {
+  min-height:clamp(290px,27vw,385px);
+  border-color:#74d7ef80;
+  box-shadow:0 14px 38px #080e2566,0 0 24px #6f78e32b,inset 0 1px #b7deff44;
+}
+.welcome-hero::before {
+  display:block; content:''; position:absolute; inset:0; z-index:2; border-radius:inherit; pointer-events:none;
+  border:1px solid transparent;
+  background:linear-gradient(110deg,#6ce5e666,#a989ff88,#ff96ae77,#6ce5e666) border-box;
+  background-size:300% 100%;
+  mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude; opacity:.8; animation:land-frame 9s linear infinite;
+}
+.welcome-hero::after {
+  z-index:0; opacity:.6;
+  background:radial-gradient(230px circle at var(--hero-pointer-x,85%) var(--hero-pointer-y,15%),#caffef40,transparent 75%);
+  transition:opacity .4s;
+}
+.landscape-art {
+  transform:translateX(var(--scene-x,0px)) scale(1.025);
+  transition:transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.land-far, .land-ridges, .land-lake, .land-near {
+  transition:translate .9s cubic-bezier(.16,.7,.2,1);
+}
+.land-far { translate:calc(var(--parallax-x,0px)*.22) calc(var(--parallax-y,0px)*.22); }
+.land-ridges { translate:calc(var(--parallax-x,0px)*.4) calc(var(--parallax-y,0px)*.4); }
+.land-lake { translate:calc(var(--parallax-x,0px)*.6) calc(var(--parallax-y,0px)*.6); }
+.land-near { translate:calc(var(--parallax-x,0px)*.85) calc(var(--parallax-y,0px)*.85); }
+.land-stars circle { animation:scene-star 3.4s ease-in-out infinite alternate; }
+.land-sun { animation:scene-sun 5s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:center; }
+.landscape-night .land-sun { filter:hue-rotate(28deg); }
+.land-cloud { animation:scene-cloud 22s ease-in-out infinite alternate; }
+.cloud-two { animation-duration:29s; animation-direction:alternate-reverse; }
+.land-balloon { animation:scene-balloon 6s ease-in-out infinite alternate; }
+.land-birds { animation:scene-birds 12s ease-in-out infinite alternate; }
+.land-birds path { animation:bird-wing 1.4s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:center; }
+.water-shimmer path { animation:scene-water 3s ease-in-out infinite alternate; }
+.water-shimmer { animation:none; }
+.land-fireflies circle, .garden-fireflies circle { animation:scene-firefly 3s ease-in-out infinite alternate; }
+.land-fireflies { filter:drop-shadow(0 0 4px #ffe396); }
+.cabin-smoke { animation:scene-smoke 5s ease-in-out infinite alternate; }
+.land-butterfly { animation:scene-butterfly 5s ease-in-out infinite alternate; }
+.butterfly-wings { transform-box:fill-box; transform-origin:center; animation:butterfly-flap .35s ease-in-out infinite alternate; }
+.land-flower { animation:scene-flower 3.1s ease-in-out infinite alternate; animation-delay:var(--sway-delay,0s); }
+.hero-copy { animation:scene-copy-in .65s cubic-bezier(.2,.8,.2,1) both; }
+.hero-copy h1 { text-shadow:0 2px 24px #111b4c88; }
+.hero-button { position:relative; overflow:hidden; }
+.hero-button::after {
+  content:''; position:absolute; inset:-30% auto -30% -45%; width:30%;
+  background:linear-gradient(90deg,transparent,#fff4dc88,transparent);
+  transform:skewX(-18deg); animation:scene-button-shine 5s ease-in-out infinite; pointer-events:none;
+}
+.scene-switch { right:14px; padding:8px 12px; background:#17294dc9; }
+.scene-switch:hover, .scene-switch:focus-visible { border-color:#8ff5e5; box-shadow:0 0 16px #6de4ff77; }
+@keyframes land-frame { to { background-position:300% 0; } }
+@keyframes scene-star { 0%,100% { opacity:.25; } 50% { opacity:1; } }
+@keyframes scene-sun { from { filter:drop-shadow(0 0 3px #ffe7ad88); } to { filter:drop-shadow(0 0 12px #ffe7adcc); } }
+@keyframes scene-cloud { from { transform:translateX(-12px); } to { transform:translateX(20px); } }
+@keyframes scene-balloon { from { transform:translate(-4px,4px); } to { transform:translate(7px,-6px); } }
+@keyframes scene-birds { from { transform:translate(-9px,0); } to { transform:translate(11px,-7px); } }
+@keyframes bird-wing { from { scale:1 .65; } to { scale:1 1.15; } }
+@keyframes scene-water { from { opacity:.25; transform:translateX(-3px); } to { opacity:1; transform:translateX(4px); } }
+@keyframes scene-firefly { 0% { opacity:.18; translate:0 0; } 55% { opacity:1; } 100% { opacity:.4; translate:5px -8px; } }
+@keyframes scene-smoke { from { opacity:.2; transform:translate(0,0); } to { opacity:.65; transform:translate(5px,-5px); } }
+@keyframes scene-butterfly { 0% { translate:-8px 2px; } 50% { translate:3px -10px; } 100% { translate:13px -2px; } }
+@keyframes butterfly-flap { from { scale:.45 1; } to { scale:1 1; } }
+@keyframes scene-flower { from { transform:rotate(-4deg); } to { transform:rotate(5deg); } }
+@keyframes scene-copy-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes scene-button-shine { 0%,60% { left:-45%; } 88%,100% { left:125%; } }
+@media (max-width:760px) {
+  .welcome-hero { min-height:330px; }
+  .scene-switch { top:auto; bottom:10px; right:10px; }
+  .landscape-art { transform:none; height:165px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .welcome-hero::before, .hero-copy, .hero-button::after, .landscape-art *,
+  .landscape-art { animation:none !important; transition:none !important; }
+  .land-far, .land-ridges, .land-lake, .land-near { translate:none; }
+  .landscape-art { transform:none; }
+}

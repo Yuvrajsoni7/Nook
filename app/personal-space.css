@@ -1,0 +1,26 @@
+/* Empty workspaces have a quiet, intentional starting point. */
+.empty-state {
+  margin-top:14px; padding:18px; border-radius:15px;
+  border:1px solid color-mix(in srgb,var(--card-glow,var(--blue)) 22%,var(--line));
+  background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--card-glow,var(--blue)) 15%,transparent),transparent 68%),var(--surface);
+  color:var(--muted); line-height:1.55;
+}
+.empty-state button {
+  margin-top:8px; border-radius:8px; padding:5px 0; color:var(--accent);
+  transition:color .2s,transform .2s;
+}
+.empty-state button:hover { color:var(--blue); transform:translateX(3px); }
+.garden-illustration:has(.garden-plant) .garden-bloom { animation:art-spark 3s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion:reduce) {
+  .garden-illustration .garden-bloom { animation:none !important; }
+  .empty-state button:hover { transform:none; }
+}
+
+.illustrated-empty {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(65px,25%); align-items:center; gap:8px;
+  min-height:100px; overflow:hidden;
+}
+.illustrated-empty .section-art { --art-color:#80c5ff; --art-light:#b6e8ff; --art-dark:#254b85; }
+.illustrated-empty .section-art-goals { --art-color:#ffae79; --art-light:#ffe2a2; --art-dark:#a34f62; }
+.illustrated-empty .section-art-notes { --art-color:#bd91ff; --art-light:#e4c5ff; --art-dark:#6943a0; }
+.illustrated-empty .section-art svg { max-height:86px; }
